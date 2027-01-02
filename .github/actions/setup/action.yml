@@ -31,21 +31,21 @@ runs:
 
     - name: Set up Node.js from package.json
       if: inputs.runtime == 't3' || inputs.runtime == 'ts-backend'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: package.json
 
     - name: Set up uv
       if: inputs.runtime == 'python'
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
         # renovate: datasource=pypi depName=uv
-        version: "0.13.10"
+        version: "0.14.0"
         enable-cache: true
 
     - name: Set up Node.js from .node-version
       if: inputs.runtime == 'python' || inputs.runtime == 'rust'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: .node-version
 
@@ -57,7 +57,7 @@ runs:
 
     - name: Set up Node.js 22 for repo policy checks
       if: inputs.runtime == 'go'
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: "22"
 
@@ -66,7 +66,7 @@ runs:
       uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
       with:
         # renovate: datasource=github-releases depName=golangci/golangci-lint
-        version: v2.15.0
+        version: v2.16.0
         install-mode: goinstall
         install-only: true
 
@@ -90,7 +90,7 @@ runs:
 
     - name: Install cargo-deny and cargo-machete
       if: inputs.runtime == 'rust'
-      uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+      uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2.91.13
       with:
         tool: cargo-deny@${{ env.CARGO_DENY_VERSION }},cargo-machete@${{ env.CARGO_MACHETE_VERSION }}
 

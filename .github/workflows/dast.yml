@@ -104,7 +104,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up the toolchain
-        uses: tanzhongyan-org/.github/.github/actions/setup@f571fa07c95ce7d35173da1fa2ad66ed10103d65 # v1
+        uses: tanzhongyan-org/.github/.github/actions/setup@770874f61526508deac7a5713e408079ba016d62 # v1
         with:
           runtime: ${{ inputs.runtime }}
 
